@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.25.4](https://github.com/googleapis/gapic-generator-php/compare/v1.25.3...v1.25.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* Include mismatched PHP namespaces in package error ([#853](https://github.com/googleapis/gapic-generator-php/issues/853)) ([c49cbab](https://github.com/googleapis/gapic-generator-php/commit/c49cbab77b5547e0223ecf25c21da85bae0573d5))
+
 ## [1.25.3](https://github.com/googleapis/gapic-generator-php/compare/v1.25.2...v1.25.3) (2026-11-16)
 
 
