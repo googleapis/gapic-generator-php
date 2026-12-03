@@ -25,10 +25,11 @@ def gapic_generator_php_repositories():
         urls = ["https://github.com/googleapis/rules_gapic/archive/v%s.tar.gz" % _rules_gapic_version],
     )
 
-    _php_version = "8.2.30"
+    _php_version = "8.2.35"
     maybe(
         php,
         name = "php_micro",
+        version = _php_version,
         urls = ["https://www.php.net/distributions/php-%s.tar.gz" % _php_version ],
         strip_prefix = "php-%s" % _php_version,
     )
