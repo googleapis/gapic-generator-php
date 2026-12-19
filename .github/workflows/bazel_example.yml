@@ -12,7 +12,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-26.04
-    container: gcr.io/gapic-images/googleapis@sha256:e38933fccb30e24bf8b6a3024a2125f27879fd68d0c0f7eb457c96036eb1b3de
+    container: gcr.io/gapic-images/googleapis@sha256:d9ee6f25c36e0a3fe0f7d174f0bee9f1cd77c03dd749695aa1248d0ce1120e01
 
     steps:
     - name: Checkout code
