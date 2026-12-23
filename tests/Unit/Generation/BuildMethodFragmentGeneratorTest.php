@@ -40,7 +40,6 @@ final class BuildMethodFragmentGeneratorTest extends TestCase
         ProtoAugmenter::Augment($files);
         $catalog = new ProtoCatalog($files);
         $file = $files->filter(fn ($x) => $x->getName() === 'tests/Unit/Utils/example.proto')[0];
-
         $service = $file->getService()[0];
         $serviceDetails = new ServiceDetails(
             $catalog,
@@ -51,7 +50,6 @@ final class BuildMethodFragmentGeneratorTest extends TestCase
             new ServiceYamlConfig(null),
             Transport::GRPC,
         );
-
         $ctx = new SourceFileContext($serviceDetails->gapicClientType->getNamespace(), 2026);
         $fragments = BuildMethodFragmentGenerator::generate($ctx, $serviceDetails);
 
@@ -60,7 +58,7 @@ final class BuildMethodFragmentGeneratorTest extends TestCase
         $this->assertTrue(isset($fragments[$requestClassName]));
 
         $buildMethods = $fragments[$requestClassName];
-        $this->assertEquals(3, $buildMethods->count());
+        $this->assertCount(3, $buildMethods);
 
         // First builder method should be 'build'
         $this->assertEquals('build', $buildMethods[0]->name);
@@ -68,7 +66,16 @@ final class BuildMethodFragmentGeneratorTest extends TestCase
         // Second builder method should be 'buildFromNameNumber' (spaces stripped and camel-cased)
         $this->assertEquals('buildFromNameNumber', $buildMethods[1]->name);
 
-        // Third builder method should be 'buildFromNameUserDisplayName' (dots replaced and camel-cased)
-        $this->assertEquals('buildFromNameUserDisplayName', $buildMethods[2]->name);
+        // Third builder method should be 'buildFromNameUserDisplayNameUserEmail'
+        // (dots replaced and camel-cased). The required 'user' field is
+        // referenced through two nested fields in the method signature, so
+        // it must be collapsed to a single top-level parameter.
+        $this->assertEquals('buildFromNameUserDisplayNameUserEmail', $buildMethods[2]->name);
+        $buildMethodCode = $buildMethods[2]->toCode();
+        $this->assertStringContainsString('(string $name, ', $buildMethodCode);
+        $this->assertStringContainsString('$user): self', $buildMethodCode);
+        $this->assertStringContainsString('->setUser($user)', $buildMethodCode);
+        $this->assertStringNotContainsString('$displayName', $buildMethodCode);
+        $this->assertStringNotContainsString('$email', $buildMethodCode);
     }
 }
