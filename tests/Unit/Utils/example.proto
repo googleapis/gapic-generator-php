@@ -1,6 +1,7 @@
 // Copyright 2021 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
+//
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
 //
@@ -17,6 +18,7 @@ syntax = "proto3";
 package example;
 
 import "google/api/client.proto";
+import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 import "google/longrunning/operations.proto";
 
@@ -24,23 +26,23 @@ service Example {
   option (google.api.default_host) = "example.com";
 
   // An example method; retry specified in example-grpc-service-config.json
-  rpc ExampleMethod(Request) returns(Response);
+  rpc ExampleMethod(Request) returns (Response);
 
   // An example method; retry specified in example-service-config.yaml
-  rpc ExampleMethodRetryServiceYaml(Request) returns(Response);
+  rpc ExampleMethodRetryServiceYaml(Request) returns (Response);
 
   // An example Long Running Operation method
-  rpc LroMethod(Request) returns(google.longrunning.Operation) {
+  rpc LroMethod(Request) returns (google.longrunning.Operation) {
     option (google.longrunning.operation_info) = {
       response_type: "LroResponse"
       metadata_type: "LroMetadata"
     };
   }
 
-  rpc ExampleMethodWithSignatures(Request) returns(Response) {
+  rpc ExampleMethodWithSignatures(Request) returns (Response) {
     option (google.api.method_signature) = "name";
     option (google.api.method_signature) = "name, number";
-    option (google.api.method_signature) = "name, user.display_name";
+    option (google.api.method_signature) = "name, user.display_name, user.email";
   }
 }
 
@@ -51,6 +53,7 @@ option (google.api.resource_definition) = {
 
 message User {
   string display_name = 1;
+  string email = 2;
 }
 
 message Request {
@@ -60,7 +63,7 @@ message Request {
   // Required. Percentage of selected conversation to analyze, between
   // [0, 100].
   float analysis_percentage = 3;
-  User user = 4;
+  User user = 4 [(google.api.field_behavior) = REQUIRED];
 }
 
 message Response {
